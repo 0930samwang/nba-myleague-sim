@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBA 30 隊 MyLeague 模擬器</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>NBA MyLeague 模擬器</h1>
+      <span id="phaseBadge" class="badge">休賽期／待命</span>
+    </div>
+
+    <div class="sim-controls">
+      <button id="btnStart" class="btn primary">開始模擬</button>
+      <button id="btnPause" class="btn" disabled>暫停</button>
+      <button id="btnReset" class="btn danger">重置</button>
+      <button id="btnExport" class="btn">匯出 JSON</button>
+      <label class="btn">
+        匯入 JSON
+        <input id="fileImport" type="file" accept="application/json" hidden />
+      </label>
+    </div>
+
+    <div class="progress-wrap">
+      <span id="dayText">Day 0 / 170</span>
+      <div class="progress-bar"><div id="dayFill" class="progress-fill"></div></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="overview">總覽</button>
+    <button class="tab" data-tab="roster">交易與輪換</button>
+    <button class="tab" data-tab="regular">例行賽</button>
+    <button class="tab" data-tab="playoffs">季後賽</button>
+    <button class="tab" data-tab="awards">獎項</button>
+  </nav>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>聯盟 30 隊名單</h2>
+        <div id="teamList" class="team-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>現實校準係數</h2>
+        <div id="calibrationForm" class="calibration-grid"></div>
+        <button id="btnResetCal" class="btn small">恢復預設校準</button>
+      </section>
+    </aside>
+
+    <main class="content">
+      <div id="alertBanner" class="alert hidden" role="alert"></div>
+
+      <section id="tab-overview" class="tab-panel active"></section>
+      <section id="tab-roster" class="tab-panel"></section>
+      <section id="tab-regular" class="tab-panel"></section>
+      <section id="tab-playoffs" class="tab-panel"></section>
+      <section id="tab-awards" class="tab-panel"></section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
