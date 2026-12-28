@@ -6,6 +6,37 @@
   <title>NBA 30 隊 MyLeague 模擬器</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
+<!-- 球員數據 Modal -->
+<div id="playerStatsModal" class="modal-backdrop" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#151922; color:#eef2f7; border:1px solid #2b3446; border-radius:12px; width:min(100%, 960px); max-height:85vh; overflow:auto; padding:20px; box-shadow:0 16px 40px rgba(0,0,0,0.5);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:12px;">
+      <div>
+        <h3 id="pmName" style="margin:0; font-size:20px;">球員名稱</h3>
+        <div id="pmMeta" style="color:#9aa4b2; font-size:13px; margin-top:4px;">球隊 · 位置 · OVR</div>
+      </div>
+      <button id="pmClose" style="background:#263042; color:#eef2f7; border:1px solid #39465f; border-radius:8px; padding:6px 12px; cursor:pointer;">關閉</button>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table id="pmTable" style="width:100%; border-collapse:collapse; font-size:13px; text-align:right; white-space:nowrap;">
+        <thead>
+         <tr>
+          <th style="text-align:left;padding:8px;">類型</th>
+          <th style="padding:8px;">PTS</th><th style="padding:8px;">REB</th><th style="padding:8px;">AST</th>
+          <th style="padding:8px;">STL</th><th style="padding:8px;">BLK</th><th style="padding:8px;">TOV</th><th style="padding:8px;">PF</th>
+          <th style="padding:8px;">GP</th><th style="padding:8px;">GS</th><th style="padding:8px;">MP</th>
+          <th style="padding:8px;">FG</th><th style="padding:8px;">FGA</th><th style="padding:8px;">FG%</th>
+          <th style="padding:8px;">3P</th><th style="padding:8px;">3PA</th><th style="padding:8px;">3P%</th>
+          <th style="padding:8px;">2P</th><th style="padding:8px;">2PA</th><th style="padding:8px;">2P%</th>
+          <th style="padding:8px;">eFG%</th><th style="padding:8px;">FT</th><th style="padding:8px;">FTA</th><th style="padding:8px;">FT%</th>
+          <th style="padding:8px;">ORB</th><th style="padding:8px;">DRB</th>
+        </tr>
+      </thead>
+        <tbody id="pmBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
 <body>
   <header class="topbar">
     <div class="brand">
@@ -22,6 +53,10 @@
         匯入 JSON
         <input id="fileImport" type="file" accept="application/json" hidden />
       </label>
+      <label class="btn">
+        匯入名單
+        <input id="rosterImport" type="file" accept=".json" hidden />
+      </label>
     </div>
 
     <div class="progress-wrap">
@@ -33,9 +68,11 @@
   <nav class="tabs" role="tablist">
     <button class="tab active" data-tab="overview">總覽</button>
     <button class="tab" data-tab="roster">交易與輪換</button>
+    <button class="tab" data-tab="stats">數據</button>
     <button class="tab" data-tab="regular">例行賽</button>
     <button class="tab" data-tab="playoffs">季後賽</button>
     <button class="tab" data-tab="awards">獎項</button>
+    <button class="tab" data-tab="settings">設定</button>
   </nav>
 
   <div class="layout">
@@ -59,10 +96,15 @@
       <section id="tab-roster" class="tab-panel"></section>
       <section id="tab-regular" class="tab-panel"></section>
       <section id="tab-playoffs" class="tab-panel"></section>
+      <section id="tab-stats" class="tab-panel"></section>
       <section id="tab-awards" class="tab-panel"></section>
+      <section id="tab-settings" class="tab-panel"></section>
     </main>
   </div>
-
+  <script src="defaultRoster.js"></script>
+  <script src="./simulatorConfig.js"></script>
+  <script src="./rosterData.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
+```[cite: 6]
